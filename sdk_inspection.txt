@@ -1,0 +1,35 @@
+--- Detailed SDK Inspection ---
+client (Type: <class 'google.genai.client.Client'>)
+Attributes: _aio, _api_client, _batches, _caches, _debug_config, _file_search_stores, _files, _get_api_client, _has_nextgen_client, _models, _nextgen_client, _nextgen_client_instance, _operations, _tokens, _tunings, aio, auth_tokens, batches, caches, chats, close, file_search_stores, files, interactions, models, operations, tunings, vertexai
+
+  client.aio (Type: <class 'google.genai.client.AsyncClient'>)
+  Attributes: _api_client, _batches, _caches, _file_search_stores, _files, _has_nextgen_client, _live, _models, _nextgen_client, _nextgen_client_instance, _operations, _tokens, _tunings, aclose, auth_tokens, batches, caches, chats, file_search_stores, files, interactions, live, models, operations, tunings
+
+    client.aio.chats (Type: <class 'google.genai.chats.AsyncChats'>)
+    Attributes: _modules, create
+
+    client.aio.files (Type: <class 'google.genai.files.AsyncFiles'>)
+    Attributes: _api_client, _create, _list, _register_files, delete, download, get, list, register_files, upload, vertexai
+
+    client.aio.live (Type: <class 'google.genai.live.AsyncLive'>)
+    Attributes: _api_client, _music, connect, music, vertexai
+
+    client.aio.models (Type: <class 'google.genai.models.AsyncModels'>)
+    Attributes: _api_client, _edit_image, _embed_content, _generate_content, _generate_content_stream, _generate_images, _generate_videos, _list, _upscale_image, compute_tokens, count_tokens, delete, edit_image, embed_content, generate_content, generate_content_stream, generate_images, generate_videos, get, list, recontext_image, segment_image, update, upscale_image, vertexai
+
+    client.aio.operations (Type: <class 'google.genai.operations.AsyncOperations'>)
+    Attributes: T, _api_client, _fetch_predict_videos_operation, _get, _get_videos_operation, get, vertexai
+
+  client.chats (Type: <class 'google.genai.chats.Chats'>)
+  Attributes: _modules, create
+
+  client.files (Type: <class 'google.genai.files.Files'>)
+  Attributes: _api_client, _create, _list, _register_files, delete, download, get, list, register_files, upload, vertexai
+
+  client.models (Type: <class 'google.genai.models.Models'>)
+  Attributes: _api_client, _edit_image, _embed_content, _generate_content, _generate_content_stream, _generate_images, _generate_videos, _list, _upscale_image, compute_tokens, count_tokens, delete, edit_image, embed_content, generate_content, generate_content_stream, generate_images, generate_videos, get, list, recontext_image, segment_image, update, upscale_image, vertexai
+
+  client.operations (Type: <class 'google.genai.operations.Operations'>)
+  Attributes: T, _api_client, _fetch_predict_videos_operation, _get, _get_videos_operation, get, vertexai
+
+--- End ---

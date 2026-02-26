@@ -1,0 +1,7 @@
+google-genai
+websockets
+playwright
+sounddevice
+soundfile
+numpy
+python-dotenv
