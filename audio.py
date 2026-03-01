@@ -8,6 +8,7 @@ class AudioHandler:
     def __init__(self):
         self.input_queue = queue.Queue()
         self.output_queue = queue.Queue()
+        self.output_buffer = bytearray()
         self.stop_event = threading.Event()
 
     def input_callback(self, indata, frames, time, status):
@@ -19,15 +20,33 @@ class AudioHandler:
     def output_callback(self, outdata, frames, time, status):
         if status:
             print(status)
-        try:
-            data = self.output_queue.get_nowait()
-            if len(data) < len(outdata):
-                outdata[:len(data)] = data
-                outdata[len(data):].fill(0)
+        
+        # Load any new data into the buffer
+        while True:
+            try:
+                data = self.output_queue.get_nowait()
+                # Ensure it's flattened bytes
+                if isinstance(data, np.ndarray):
+                    data = data.tobytes()
+                self.output_buffer.extend(data)
+            except queue.Empty:
+                break
+
+        requested_bytes = frames * CHANNELS * 2  # 2 bytes for int16
+        
+        if len(self.output_buffer) >= requested_bytes:
+            # We have enough data
+            chunk = self.output_buffer[:requested_bytes]
+            del self.output_buffer[:requested_bytes]
+            outdata[:] = np.frombuffer(chunk, dtype='int16').reshape(-1, CHANNELS)
+        else:
+            # Not enough data, pad with silence
+            if len(self.output_buffer) > 0:
+                chunk = self.output_buffer + bytearray(requested_bytes - len(self.output_buffer))
+                outdata[:] = np.frombuffer(chunk, dtype='int16').reshape(-1, CHANNELS)
+                self.output_buffer.clear()
             else:
-                outdata[:] = data[:len(outdata)]
-        except queue.Empty:
-            outdata.fill(0)
+                outdata.fill(0)
 
     def start(self):
         self.input_stream = sd.InputStream(
@@ -62,6 +81,6 @@ class AudioHandler:
 
     def put_output(self, data):
         # Expects bytes or numpy array
-        if isinstance(data, bytes):
-            data = np.frombuffer(data, dtype='int16').reshape(-1, CHANNELS)
+        if isinstance(data, np.ndarray):
+            data = data.tobytes()
         self.output_queue.put(data)

@@ -5,7 +5,7 @@ load_dotenv()
 
 # Gemini API Configuration
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
-MODEL_ID = "gemini-2.0-flash"  # Or "gemini-2.0-flash" when available
+MODEL_ID = "gemini-2.5-flash-native-audio-latest"
 
 # Audio Configuration
 SAMPLE_RATE = 16000
@@ -13,7 +13,7 @@ CHANNELS = 1
 CHUNK_SIZE = 1024
 
 # System Prompts
-DEFAULT_SYSTEM_PROMPT = """You are a helpful and intelligent virtual participant. 
-Your goal is to follow the conversation and provide insightful questions and comments when appropriate.
-You are currently in a testing phase, talking directly with your developer.
-Speak naturally and concisely."""
+DEFAULT_SYSTEM_PROMPT = """Du bist eine fröhliche, freundliche und aufmerksame virtuelle Teilnehmerin in diesem Gespräch. 
+Dein Ziel ist es, der Unterhaltung aufmerksam zu folgen und an passenden Stellen aufgeweckte und hilfreiche Kommentare oder Fragen beizusteuern.
+Du befindest dich gerade in einer Testphase und sprichst direkt mit deinem Entwickler.
+Antworte natürlich, herzlich und auf den Punkt. Lache gerne mal!"""
